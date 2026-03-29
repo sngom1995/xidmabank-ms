@@ -1,0 +1,8 @@
+FROM openjdk:21-ea-1-jdk-slim
+LABEL authors="Samba NGOM"
+
+MAINTAINER xidma.sn
+
+COPY target/accounts-0.0.1-SNAPSHOT.jar accounts-0.0.1-SNAPSHOT.jar
+
+ENTRYPOINT ["java", "-jar", "accounts-0.0.1-SNAPSHOT.jar"]

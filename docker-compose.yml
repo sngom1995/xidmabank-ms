@@ -1,0 +1,39 @@
+services:
+  accounts:
+    image: xidmabank/accounts:s4
+    container_name: account-ms
+    ports:
+      - "8081:8080"
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+    networks:
+      - xidmabank
+  loans:
+    image: xidma/loans:s4
+    container_name: loan-ms
+    ports:
+      - "8090:8090"
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+    networks:
+      - xidmabank
+  cards:
+    image: xidmabank/cards:s4
+    container_name: card-ms
+    ports:
+      - "9000:9000"
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+    networks:
+      - xidmabank
+networks:
+  xidmabank:
+    driver: "bridge"
+
+
